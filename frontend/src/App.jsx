@@ -1,8 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import Layout from './components/layout/Layout';
-import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import MedicineManagementPage from './pages/MedicineManagementPage';
 import PurchaseManagementPage from './pages/PurchaseManagementPage';
@@ -14,41 +13,15 @@ import CustomerManagementPage from './pages/CustomerManagementPage';
 import ExpenseManagementPage from './pages/ExpenseManagementPage';
 import ReportsPage from './pages/ReportsPage';
 
-const ProtectedRoute = ({ children }) => {
-  const { isAuthenticated, loading } = useAuth();
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900">
-        <div className="w-8 h-8 border-3 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-
-  return children;
-};
-
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={<LoginPage />} />
-
-          {/* Protected Pharmacy Dashboard Layout */}
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <Layout />
-              </ProtectedRoute>
-            }
-          >
+          {/* Pharmacy Dashboard Direct Layout - No Login Required */}
+          <Route path="/" element={<Layout />}>
             <Route index element={<Navigate to="/dashboard" replace />} />
+            <Route path="login" element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<DashboardPage />} />
             <Route path="pos" element={<SalesPOSPage />} />
             <Route path="medicines" element={<MedicineManagementPage />} />

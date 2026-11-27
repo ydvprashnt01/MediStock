@@ -10,7 +10,7 @@ MediStock is a comprehensive, production-oriented Medical Store Management Syste
 - **Icons**: Lucide React
 - **Data Visualizations & Charts**: Recharts
 - **API Client**: Axios (with JWT Interceptor)
-- **Backend**: Java 17 + Spring Boot 3.3.4
+- **Backend**: Java 25 (LTS) + Spring Boot 3.5.16
 - **Security**: Spring Security 6 + JJWT (JSON Web Token)
 - **ORM / Database**: Spring Data JPA / Hibernate + MySQL 8.0
 - **Build Tools**: Apache Maven 3.9 + Node.js 20 & npm 10

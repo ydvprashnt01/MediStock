@@ -11,7 +11,6 @@ import {
   UserCheck,
   Wallet,
   BarChart3,
-  LogOut,
   ShieldAlert,
   ChevronRight,
   Cross
@@ -19,13 +18,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 
 export default function Sidebar({ isOpen, onClose }) {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
+  const { user } = useAuth();
 
   const navItems = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -115,13 +108,10 @@ export default function Sidebar({ isOpen, onClose }) {
                 <p className="text-[10px] text-teal-400 truncate uppercase font-medium">Store Owner</p>
               </div>
             </div>
-            <button
-              onClick={handleLogout}
-              title="Logout"
-              className="p-1.5 rounded-md text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-teal-500/10 border border-teal-500/20 text-[10px] font-semibold text-teal-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+              <span>Active</span>
+            </div>
           </div>
         </div>
       </aside>
